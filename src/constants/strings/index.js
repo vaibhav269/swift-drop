@@ -1,0 +1,1 @@
+export const SWIFT_DROP = "SWIFTDROP"
