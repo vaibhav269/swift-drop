@@ -1,11 +1,18 @@
-import { Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import SyncTimeoutCard from "../components/SyncTimeoutCard";
 
 function ManifestScreen(){
     return (
-        <View>
-            <Text>ManifestScreen</Text>
+        <View style={styles.screenContainer}>
+            <SyncTimeoutCard/>
         </View>
     )
 }
+
+const styles = StyleSheet.create({
+    screenContainer:{
+        flex:1,
+    }
+})
 
 export default ManifestScreen;

@@ -1,3 +1,5 @@
 export const PRIMARY = "#4A148C"
 export const WHITE = "#FFFFFF"
 export const GREY = "#64748B"
+export const LIGHT_GREY= "#f3f3f3"
+export const BG_GREY = "#E8E8E8"

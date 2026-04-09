@@ -5,19 +5,23 @@ import ScanScreen from './src/screens/ScanScreen';
 import SyncScreen from './src/screens/SyncScreen';
 import { createStaticNavigation } from '@react-navigation/native';
 import { HeaderLeft, HeaderRight } from './src/components/HeaderHeadings';
-import { Image, StyleSheet, Text } from 'react-native';
-import { TEXT_SMALL } from './src/constants/fonts';
+import { StyleSheet, Text } from 'react-native';
+import { FONT_FAMILY_SPACEGROTEST_BOLD, TEXT_SMALL } from './src/constants/fonts';
 import { GREY, PRIMARY, WHITE } from './src/constants/colors';
+import BottomTabIcon from './src/components/BottomTabIcon';
 
 function App() {
   const BottomTabNavigator = createBottomTabNavigator({
     initialRouteName: 'Manifest',
     screenOptions: {
       headerTitle: "",
-      headerLeft: () => <HeaderLeft />,
-      headerRight: () => <HeaderRight />,
+      headerLeft: HeaderLeft,
+      headerRight: HeaderRight,
       tabBarStyle: {
         height: 90,
+      },
+      sceneStyle:{
+        backgroundColor: WHITE
       },
       tabBarActiveBackgroundColor: PRIMARY,
       tabBarLabel: (props) => {
@@ -32,41 +36,27 @@ function App() {
       Manifest: {
         screen: ManifestScreen,
         options: {
-          tabBarIcon: (props) => {
-            return (<Image
-              source={require('./assets/images/manifest.png')}
-              style={props.focused ? styles.focusedTabBarIcon : styles.tabBarIcon}
-            />)
-          }
-        }
+          tabBarIcon: (props) => <BottomTabIcon {...props} img={require('./assets/images/manifest.png')} />
+        },
       },
       Scan: {
         screen: ScanScreen,
         options: {
-          tabBarIcon: (props) => (<Image
-            source={require('./assets/images/scan.png')}
-            style={props.focused ? styles.focusedTabBarIcon : styles.tabBarIcon}
-          />)
+          tabBarIcon: (props) => <BottomTabIcon {...props} img={require('./assets/images/scan.png')} />
         }
       },
       Sync: {
         screen: SyncScreen,
         options: {
-          tabBarIcon: (props) => (<Image
-            source={require('./assets/images/sync.png')}
-            style={props.focused ? styles.focusedTabBarIcon : styles.tabBarIcon}
-          />)
+          tabBarIcon: (props) => <BottomTabIcon {...props} img={require('./assets/images/sync.png')} />
         }
       },
       Profile: {
         screen: ProfileScreen,
         options: {
-          tabBarIcon: (props) => (<Image
-            source={require('./assets/images/profile.png')}
-            style={props.focused ? styles.focusedTabBarIcon : styles.tabBarIcon}
-          />)
+          tabBarIcon: (props) => <BottomTabIcon {...props} img={require('./assets/images/profile.png')} />
         }
-      },
+      }
     }
   });
 
@@ -77,26 +67,15 @@ function App() {
 }
 
 const styles = StyleSheet.create({
-  bottomTab: {
-
-  },
-  focusedBottomTab: {
-  },
-  tabBarIcon: {
-    tintColor: GREY
-  },
-  focusedTabBarIcon: {
-    tintColor: WHITE,
-  },
-  tabBarLabelStyle:{
+  tabBarLabelStyle: {
     color: GREY,
     fontSize: TEXT_SMALL,
-    fontFamily: "SpaceGrotesk-Bold",
+    fontFamily: FONT_FAMILY_SPACEGROTEST_BOLD,
   },
-  focusedTabBarLabelStyle:{
+  focusedTabBarLabelStyle: {
     color: WHITE,
     fontSize: TEXT_SMALL,
-    fontFamily: "SpaceGrotesk-Bold",
+    fontFamily: FONT_FAMILY_SPACEGROTEST_BOLD,
   }
 })
 
