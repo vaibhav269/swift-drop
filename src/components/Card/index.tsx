@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
         padding: 10,
         borderRadius: 10,
         backgroundColor: BG_GREY,
-        boxShadow: '0px 4px 2px rgba(0,0,0,0.1)',
+        boxShadow: '0px 2px 2px rgba(0,0,0,0.1)',
     }
 })
 

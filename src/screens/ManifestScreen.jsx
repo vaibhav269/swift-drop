@@ -1,18 +1,20 @@
-import { StyleSheet, View } from "react-native";
-import SyncTimeoutCard from "../components/SyncTimeoutCard";
+import { StyleSheet, View } from 'react-native';
+import SyncTimeoutCard from '../components/SyncTimeoutCard';
+import DeliveriesList from '../components/DeliveriesList';
 
-function ManifestScreen(){
-    return (
-        <View style={styles.screenContainer}>
-            <SyncTimeoutCard/>
-        </View>
-    )
+function ManifestScreen() {
+  const isSynced = true;
+  return (
+    <View style={styles.screenContainer}>
+      {isSynced ? <DeliveriesList /> : <SyncTimeoutCard />}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-    screenContainer:{
-        flex:1,
-    }
-})
+  screenContainer: {
+    flex: 1,
+  },
+});
 
 export default ManifestScreen;

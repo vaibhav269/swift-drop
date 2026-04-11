@@ -1,1 +1,3 @@
 export const SWIFT_DROP = "SWIFTDROP"
+export const SYNC_TO_CONTINUE = "SYNC TO CONTINUE / START"
+export const LAST_SYNC = "LAST SYNC"
